@@ -1,4 +1,4 @@
-// Penyimpanan: folder DATA_DIR (VPS, Docker, Railway) atau Vercel Blob (otomatis bila BLOB_READ_WRITE_TOKEN ada).
+// Penyimpanan: folder DATA_DIR (VPS, Docker, Railway) atau Vercel Blob (otomatis bila BLOB_READ_WRITE_TOKEN atau BLOB_STORE_ID ada).
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -33,7 +33,7 @@ export async function loadRaw(fresh = false) {
     const res = await fetch(fresh ? `${contentUrl}?t=${Date.now()}` : contentUrl);
     return res.ok ? await res.json() : null;
   } catch (e) {
-    if (e?.name === 'BlobNotFoundError') return null;
+    if (e?.constructor?.name === 'BlobNotFoundError' || /does not exist/.test(e?.message)) return null;
     throw e;
   }
 }
