@@ -5,7 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-export const onBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+export const onBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 export const DATA = path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data'));
 export const UPLOADS = path.join(DATA, 'uploads');
 const FILE = path.join(DATA, 'content.json');
