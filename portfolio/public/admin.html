@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel admin portofolio</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<main id="login" class="login" hidden>
+  <form class="login__card stock" id="login-form">
+    <h1>Masuk</h1>
+    <label for="pw">Password admin</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p class="msg" id="login-msg" role="alert"></p>
+    <button class="btn btn--ink" type="submit">Masuk</button>
+  </form>
+</main>
+
+<div id="app" class="app" hidden>
+  <header class="bar">
+    <strong class="bar__title">Panel portofolio</strong>
+    <span class="bar__status" id="status" role="status" aria-live="polite"></span>
+    <a class="btn btn--card" href="/" target="_blank" rel="noopener">Lihat situs</a>
+    <button class="btn btn--card" type="button" id="backup">Unduh cadangan</button>
+    <button class="btn btn--card" type="button" id="logout">Keluar</button>
+    <button class="btn btn--ink" type="button" id="save" disabled>Simpan</button>
+  </header>
+  <div class="layout">
+    <nav class="tabs" id="tabs" aria-label="Bagian situs"></nav>
+    <form class="panel" id="panel" novalidate></form>
+  </div>
+</div>
+<script src="/admin.js" type="module"></script>
+</body>
+</html>
