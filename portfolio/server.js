@@ -138,6 +138,7 @@ export async function handle(req, res) {
   }
 }
 export const server = http.createServer(handle);
+export default handle; // Vercel (preset Node) mencari export default di server.js
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = process.env.PORT || 3000;
